@@ -222,9 +222,11 @@ Reasoning is returned separately as `reasoning_content`; answer text remains in 
 
 For non-strict tools, a direct parameter `type`, or an `anyOf`/`oneOf` composed entirely of
 explicit primitive types, selects the parameter encoding before generation. String-admitting hints
-use raw text, including empty strings, with incremental JSON escaping. Explicit non-string hints
-use JSON value text and stream without changing numeric lexemes or object member order. The JSON
-codec uses the existing tool representation domain, including finite numbers and Unicode scalars. Basic
+use raw text, including empty strings, with incremental JSON escaping. When the hint also admits
+null, a value that is exactly `null` in any ASCII letter case after the framing newlines decodes
+as JSON null; such a parameter holds at most those four bytes before it streams. Explicit non-string
+hints use JSON value text and stream without changing numeric lexemes or object member order. The
+JSON codec uses the existing tool representation domain, including finite numbers and Unicode scalars. Basic
 constraints enforce JSON syntax, not the hinted type: an integer hint can produce `"tomorrow"`,
 which remains a string with a schema-mismatch diagnostic. Bare non-JSON text, empty JSON blocks,
 and non-JSON booleans such as `True` are not repaired or omitted.
